@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9612
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.refusesorterfacilityscheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9612")
+  (:iri-base "https://itonami.cloud/ns/refuse-sorter-facility-scheduling#")
+
+  (class :refuse-sorter-facility-scheduling/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/shugyouId :refuse-sorter-facility-scheduling/crewName :refuse-sorter-facility-scheduling/iscoCode :refuse-sorter-facility-scheduling/certificationLevel :refuse-sorter-facility-scheduling/activeStatus :refuse-sorter-facility-scheduling/lastUpdated])
+    (:invariant "governorApproval == true implies a prior AuditLedgerEntry with eventCode 'GOV-APPROVE' exists for the shift.")
+    (:meaning "Enforces that no FacilityShift can be approved without passing through the :govern actor state."))
+
+  (class :refuse-sorter-facility-scheduling/SortTask
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/taskCode :refuse-sorter-facility-scheduling/materialStream :refuse-sorter-facility-scheduling/estimatedDurationMin :refuse-sorter-facility-scheduling/hazardLevel :refuse-sorter-facility-scheduling/completedFlag])
+    (:invariant "SortTask.hazardLevel > 3.0 implies assignedCrewMember.certificationLevel >= 3.")
+    (:meaning "Prevents assignment of high-hazard SortTasks to crew members below required certification level."))
+
+  (class :refuse-sorter-facility-scheduling/FacilityShift
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/shiftDate :refuse-sorter-facility-scheduling/shiftDurationHrs :refuse-sorter-facility-scheduling/facilityZone :refuse-sorter-facility-scheduling/governorApproval :refuse-sorter-facility-scheduling/crewCapacity :refuse-sorter-facility-scheduling/lastModified])
+    (:invariant "AuditLedgerEntry.recordedAt is immutable; no ActionType may mutate an existing ledger entry.")
+    (:meaning "Ensures AuditLedgerEntry records are append-only and never modified after creation."))
+
+  (class :refuse-sorter-facility-scheduling/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/orderCode :refuse-sorter-facility-scheduling/itemDescription :refuse-sorter-facility-scheduling/quantity :refuse-sorter-facility-scheduling/unitCost :refuse-sorter-facility-scheduling/fulfilledFlag :refuse-sorter-facility-scheduling/orderedAt])
+    (:invariant "FacilityShift.governorApproval == true implies all linked SupplyOrders have fulfilledFlag == true.")
+    (:meaning "Prevents a FacilityShift from proceeding if required SupplyOrders are unfulfilled."))
+
+  (class :refuse-sorter-facility-scheduling/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/eventCode :refuse-sorter-facility-scheduling/actorState :refuse-sorter-facility-scheduling/decisionHash :refuse-sorter-facility-scheduling/escalationFlag :refuse-sorter-facility-scheduling/recordedAt])
+    (:invariant "If any unresolved SafetyIncident exists for a CrewMember, no new SortTask may be assigned to that member.")
+    (:meaning "Tracks safety incident lifecycle and ensures unresolved incidents block new task assignments."))
+
+  (class :refuse-sorter-facility-scheduling/SafetyIncident
+    (:extends [:kotoba/Resource])
+    (:implements [:refuse-sorter-facility-scheduling/DomainGovernedArtifact])
+    (:primary-key :refuse-sorter-facility-scheduling/entityId)
+    (:required [:refuse-sorter-facility-scheduling/entityId :refuse-sorter-facility-scheduling/incidentCode :refuse-sorter-facility-scheduling/incidentType :refuse-sorter-facility-scheduling/severityScore :refuse-sorter-facility-scheduling/resolvedFlag :refuse-sorter-facility-scheduling/reportedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded safety incident at a refuse-sorting facility, tracked for worker-safety and public-health compliance."))
+
+  (relation :refuse-sorter-facility-scheduling/assignedSortTask
+    (:from :refuse-sorter-facility-scheduling/CrewMember)
+    (:to :refuse-sorter-facility-scheduling/SortTask)
+    (:foreign-key :refuse-sorter-facility-scheduling/entityId))
+
+  (relation :refuse-sorter-facility-scheduling/shiftIncludesCrew
+    (:from :refuse-sorter-facility-scheduling/FacilityShift)
+    (:to :refuse-sorter-facility-scheduling/CrewMember)
+    (:foreign-key :refuse-sorter-facility-scheduling/entityId))
+
+  (relation :refuse-sorter-facility-scheduling/shiftRequiresSupply
+    (:from :refuse-sorter-facility-scheduling/FacilityShift)
+    (:to :refuse-sorter-facility-scheduling/SupplyOrder)
+    (:foreign-key :refuse-sorter-facility-scheduling/entityId))
+
+  (relation :refuse-sorter-facility-scheduling/taskGeneratedIncident
+    (:from :refuse-sorter-facility-scheduling/SortTask)
+    (:to :refuse-sorter-facility-scheduling/SafetyIncident)
+    (:foreign-key :refuse-sorter-facility-scheduling/entityId))
+
+  (relation :refuse-sorter-facility-scheduling/ledgerRecordsShift
+    (:from :refuse-sorter-facility-scheduling/AuditLedgerEntry)
+    (:to :refuse-sorter-facility-scheduling/FacilityShift)
+    (:foreign-key :refuse-sorter-facility-scheduling/entityId))
+
+  (action :refuse-sorter-facility-scheduling/approve-facility-shift
+    (:target :refuse-sorter-facility-scheduling/FacilityShift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Governor-gated approval of a facility shift; sets governorApproval to true and records an AuditLedgerEntry."))
+
+  (action :refuse-sorter-facility-scheduling/assign-sort-task
+    (:target :refuse-sorter-facility-scheduling/SortTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a SortTask to a CrewMember and validates certification level against hazardLevel."))
+
+  (action :refuse-sorter-facility-scheduling/place-supply-order
+    (:target :refuse-sorter-facility-scheduling/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new SupplyOrder linked to a FacilityShift for consumables or equipment."))
+
+  (action :refuse-sorter-facility-scheduling/record-safety-incident
+    (:target :refuse-sorter-facility-scheduling/SafetyIncident)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new safety incident against a SortTask and triggers governor escalation if severityScore exceeds threshold."))
+
+  (action :refuse-sorter-facility-scheduling/escalate-to-human
+    (:target :refuse-sorter-facility-scheduling/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags an AuditLedgerEntry for human-in-the-loop review per the :request-approval actor state transition."))
+
+)
