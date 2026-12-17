@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SortTask } from './SortTask.js';
-import type { FacilityShift } from './FacilityShift.js';
+import type { Isco9612ConceptNode } from './Isco9612ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewMember {
+export namespace Isco9612CrosswalkEdge {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'crewName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iscoCode'
-    | 'lastUpdated'
-    | 'shugyouId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedTasks: SortTask.ObjectSet;
-    readonly shifts: $SingleLinkAccessor<FacilityShift>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9612ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'ConceptNodeId'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,15 @@ export namespace CrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'CrewName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly crewName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -89,21 +82,33 @@ export namespace CrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'IscoCode'
+     *   display name: 'MappingRelation'
      */
-    readonly iscoCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShugyouId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shugyouId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace CrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewMember, CrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9612CrosswalkEdge, Isco9612CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
-  > = $Osdk.Instance<CrewMember, OPTIONS, K>;
+    K extends keyof Isco9612CrosswalkEdge.Props = keyof Isco9612CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9612CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
+    K extends keyof Isco9612CrosswalkEdge.Props = keyof Isco9612CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewMember extends $ObjectTypeDefinition {
+export interface Isco9612CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewMember';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9612CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewMember.ObjectSet;
-    props: CrewMember.Props;
-    linksType: CrewMember.Links;
-    strictProps: CrewMember.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CrewMember';
-    description: 'An individual worker assigned to a refuse-sorting facility, tracked under the itonami actor pattern.';
-    displayName: 'Crew Member';
+    objectSet: Isco9612CrosswalkEdge.ObjectSet;
+    props: Isco9612CrosswalkEdge.Props;
+    linksType: Isco9612CrosswalkEdge.Links;
+    strictProps: Isco9612CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9612CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9612 concepts to external registries.';
+    displayName: 'ISCO-9612 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface CrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTasks: $ObjectMetadata.Link<SortTask, true>;
-      shifts: $ObjectMetadata.Link<FacilityShift, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9612ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'ConceptNodeId'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,15 @@ export interface CrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +217,33 @@ export interface CrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IscoCode'
+       *   display name: 'MappingRelation'
        */
-      iscoCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShugyouId'
+       *   display name: 'RepositoryAnchorId'
        */
-      shugyouId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface CrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewMember';
+    rid: 'ri.Isco9612CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewMember = {
+export const Isco9612CrosswalkEdge = {
   type: 'object',
-  apiName: 'CrewMember',
+  apiName: 'Isco9612CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewMember',
+    rid: 'ri.Isco9612CrosswalkEdge',
   },
-} satisfies CrewMember & { internalDoNotUseMetadata: { rid: string } } as CrewMember;
+} satisfies Isco9612CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9612CrosswalkEdge;

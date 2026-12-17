@@ -1,5 +1,3 @@
-export { approveFacilityShift } from './actions/approveFacilityShift.js';
-export { assignSortTask } from './actions/assignSortTask.js';
-export { escalateToHuman } from './actions/escalateToHuman.js';
-export { placeSupplyOrder } from './actions/placeSupplyOrder.js';
-export { recordSafetyIncident } from './actions/recordSafetyIncident.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

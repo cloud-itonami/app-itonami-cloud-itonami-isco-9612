@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/refuse-sorter-facility-scheduling-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isco-9612-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-961-v1';
 /**

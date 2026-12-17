@@ -1,22 +1,16 @@
-export {
-  approveFacilityShift,
-  assignSortTask,
-  escalateToHuman,
-  placeSupplyOrder,
-  recordSafetyIncident,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CrewMember,
-  FacilityShift,
-  SafetyIncident,
-  SortTask,
-  SupplyOrder,
+  RepositoryAnchor,
+  Isco9612ConceptNode,
+  Isco9612CrosswalkEdge,
+  Isco9612Receipt,
+  Isco9612SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
